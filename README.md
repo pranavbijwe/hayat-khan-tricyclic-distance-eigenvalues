@@ -28,7 +28,7 @@ From the repository root:
 bash verify/replay.sh
 ```
 
-The replay compiles `verify/census35.cpp` on the fly into a temporary directory (no precompiled binaries live in this repository), runs the full exact Python verifier (`verify/exact_verify.py`), and checks the Lean 4.37.1 kernel proof (`lean/HayatKhanTricyclic.lean`).
+The replay compiles `verify/census35.cpp` on the fly into a temporary directory (no precompiled binaries live in this repository), runs the full exact Python verifier (`verify/exact_verify.py`), and checks the Lean 4.37.1 algebraic/arithmetic core (`lean/HayatKhanTricyclic.lean`).
 
 ## What is verified, exactly
 
@@ -37,7 +37,12 @@ The replay compiles `verify/census35.cpp` on the fly into a temporary directory 
 - **Structural reduction:** all connected core multigraphs with at most one loop are exhaustively enumerated: exactly `8` cores (`4` loopless and `4` with one loop).
 - **Algebraic identities:** the exact Rayleigh quotient $-(m^2+1)/5$ on $P_m$, the rank-one edge identity $K = n + 2s + 2p = n - 2 + 2(\mu+1)(\nu+1)$, and the three integer diameter cutoffs ($D \le 8$, $D \le 4$, $D \le 7$) are checked with exact arithmetic.
 - **Positive and negative controls:** $K_{2,4}$ and $K_4$ pass as positive controls; planted-error and hypothesis-drop tests include $T2(2,2,2,3)$ (six eigenvalues), $C_5$ (three eigenvalues but not tricyclic), a duplicate length-1 parallel-edge tuple, $K_{2,4}$ with one added internal edge, and **six Red-Beam planted-error calibration checks**.
-- **Lean 4 kernel proof:** `lean/HayatKhanTricyclic.lean` is a standalone zero-Mathlib Lean 4.37.1 file with `set_option autoImplicit false`, `0` `sorry`s, `0` custom axioms, `0` `native_decide`, `0` warnings, and `38` audited theorems. It proves the exact cleared-denominator Rayleigh summation identities for all $m:\mathbb{N}$, the $K$ identity, the three diameter cutoffs, the complete bipartite and regular complete multipartite integer solutions, and the exact matrix annihilation identities for $K_{2,4}$ and $K_4$, with concrete inhabiting examples.
+- **Lean 4 algebraic/arithmetic core:** `lean/HayatKhanTricyclic.lean` is a standalone zero-Mathlib Lean 4.37.1 file with `set_option autoImplicit false`, `0` `sorry`s, `0` custom axioms, `0` `native_decide`, `0` warnings, and `38` audited theorems.
+
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/HayatKhanTricyclic.lean`, zero Mathlib, 38 theorems):** Proves the finite-sum infrastructure (`sumR`, `A_spec`, `B_spec`, `Wx_spec`, `U_spec`, `TabsF_eq_two_UF`), the exact cleared-denominator Rayleigh summation identities for all $m : \mathbb{N}$ (`rayleigh_S1`, `rayleigh_S2`), the rank-one edge identity (`K_identity`), the three integer diameter cutoffs (`cutoff_mu_ge_one`, `cutoff_zero_le_mu_lt_one`, `cutoff_mu_neg`), the complete bipartite and regular complete multipartite tricyclic Diophantine classifications (`complete_bipartite_tricyclic`, `regular_complete_multipartite_tricyclic`), and the exact matrix annihilation certificates `(D24 + 2I)(D24^2 - 8D24 + 4I) = 0` and `(D4 - 3I)(D4 + I) = 0` for the explicit distance matrices `D24` ($K_{2,4}$) and `D4` ($K_4$) (`k24_annihilator`, `k4_annihilator`).
+- **Proved in prose / verified computationally outside Lean 4:** General graphs, shortest-path distance matrices, real/algebraic distance eigenvalues, the Rayleigh variational inequality, the spectral classification citations (Koolen–Hayat–Iqbal 2016 and Ahn et al. 2026), the reduction to 8 tricyclic core multigraphs, and the order bound $n \le 35$ are **not** formalized inside Lean 4 and are proved in prose in `PROOF.md`. The exhaustive finite census of `4,037,797` structural tricyclic graphs ($D \le 8, n \le 35$) via exact modulo $P$ Krylov rank-4 screening runs in C++17 (`verify/census35.cpp`), and the exact SymPy rational characteristic-polynomial checks, 8-core multigraph enumeration, and Red-Beam controls run outside Lean 4 in `verify/exact_verify.py`.
 
 ## Repository contents
 
